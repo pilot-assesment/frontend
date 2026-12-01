@@ -2,6 +2,10 @@
 
 An independent, free browser-based practice platform. No account, leaderboard, score persistence, analytics or third-party advertising scripts. It is not affiliated with any airline and does not predict selection outcomes.
 
+## Production
+
+The Ubuntu deployment uses Docker Compose and Cloudflare Tunnel for `freepilottest.com`. Pushing `main` triggers an automatic server update after tests and a health check. Deployment operations and recovery are documented in the sibling `database/deploy/README.md`. The active source revisions are available at `/deployment.json`.
+
 ## Repositories and prerequisites
 
 Keep `frontend`, `backend`, and `database` as sibling directories. Frontend: Node.js 22.12+ (Node 24 recommended), npm. Backend: Java 21, included Maven wrapper. Database: MariaDB 11.4. Docker Compose can run the complete stack without installing the language runtimes.
