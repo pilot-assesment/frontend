@@ -1,12 +1,12 @@
 import type { PracticeId } from '../features/handEye/types';
 
 export const en = {
-  brand: 'Flightline', brandTag: 'PILOT PRACTICE', home: 'Home', stages: 'Training stages', back: 'Back', stage: 'Stage',
+  brand: 'Free Pilot Test', brandTag: 'PILOT PRACTICE', home: 'Home', stages: 'Training stages', back: 'Back', stage: 'Stage',
   skipToContent: 'Skip to content', breadcrumb: 'Breadcrumb', fiveModes: '5 modes',
   signalPaceAria: (level: number, minimum: string, maximum: string) => `Signal pace ${level}, ${minimum} to ${maximum} seconds between signals`,
   available: 'Ready to practise', comingSoon: 'Coming soon', free: 'FREE · NO ACCOUNT NEEDED',
   independent: 'Independent practice. Built for your preparation.',
-  disclaimer: 'Flightline is an independent training platform. It is not affiliated with any airline or academy. Practice results do not predict selection outcomes.',
+  disclaimer: 'Free Pilot Test is an independent training platform. It is not affiliated with any airline or academy. Practice results do not predict selection outcomes.',
   privacy: 'Privacy', footerNote: 'A little practice. A little more control.',
   demo: 'Local preview · bundled training catalogue', demoDetail: 'This preview uses the bundled configuration. The complete platform connects to its catalogue API.',
   heroEyebrow: 'PREPARE FOR WHAT COMES NEXT', heroTitle: 'A steady hand.\nA clearer mind.',
@@ -78,7 +78,7 @@ export const en = {
   comparisons: 'Mode comparison', balanceComparison: 'Normal / Adaptability', focusComparison: 'Multitasking',
   resultMemory: 'These results exist only in this browser session. They are not uploaded or saved.',
   privacyTitle: 'Privacy',
-  privacyBody: 'Flightline does not ask you to create an account. Practice scores and responses stay in the memory of this page and are not sent to the server. Reloading or closing the page clears them.',
+  privacyBody: 'Free Pilot Test does not ask you to create an account. Practice scores and responses stay in the memory of this page and are not sent to the server. Reloading or closing the page clears them.',
   privacyBody2: 'This version does not use advertising scripts, analytics, tracking cookies, or browser storage for results. The labelled advertising areas are placeholders. The server receives ordinary requests for the training catalogue and configuration.',
   privacyBody3: 'Any future advertising or analytics integration will require its own privacy information and, where needed, consent before it loads.',
   keyboardNotice: 'Keyboard required', practiceNumber: 'Practice', of: 'of',

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getConfig, getExercises, getModes, getStage, getStages } from '../services/catalogue';
 import { getStimulusSettings, isPracticeId } from '../features/handEye/config';
@@ -8,11 +8,18 @@ import { en, modeCopy } from '../i18n/en';
 import { AdSlot, Breadcrumb, Icon, Key, LoadState, NotFound, useLoad } from './components';
 import { usePracticeSession } from './SessionContext';
 import { exerciseRegistry } from './registry';
-const PreparationGuide = lazy(() => import('../features/preparation/PreparationGuide').then(module => ({ default: module.PreparationGuide })));
+import type { Stage, Exercise, ExerciseMode } from '../services/types';
+import { getSearchPage, INDEPENDENCE, packages, stages as stagePages } from '../seo/content';
+import { usePrerenderData } from '../seo/Seo';
+import { PreparationGuide } from '../features/preparation/PreparationGuide';
 
 export function HomePage() {
-  const stages = useLoad(getStages, []);
-  return <div className="page home-page"><h1 className="home-title">{en.brand}</h1><LoadState {...stages}><div className="menu-grid stage-buttons">{stages.data?.map(stage => <Link to={`/stages/${stage.slug}`} className={`menu-button pastel-${stage.slug}`} key={stage.slug}><span>{stage.title}</span>{stage.status !== 'available' && <small>{en.comingSoon}</small>}</Link>)}</div></LoadState><AdSlot/></div>;
+  return <div className="page home-page"><h1 className="home-title">{en.brand}</h1><p className="search-intro">Free pilot aptitude test practice.</p><div className="menu-grid package-buttons">{packages.map(item => <Link className="menu-button pastel-1" to={`/${item.slug}`} key={item.slug}>{item.label}</Link>)}</div><AdSlot/></div>;
+}
+
+export function WapaPage() {
+  const stages = useLoad(getStages, [], usePrerenderData<Stage[]>('stages'));
+  return <div className="page menu-page"><Breadcrumb items={[{label:'WAPA'}]}/><h1>WAPA</h1><p className="search-intro">Wizz Air Pilot Academy · Stages 1–4</p><LoadState {...stages}><div className="menu-grid stage-buttons">{stages.data?.map(stage => <Link to={`/wapa/stages/${stage.slug}`} className={`menu-button pastel-${stage.slug}`} key={stage.slug}><span>{stage.title}</span><small>{['Pilot aptitude tests','Psychological assessment','Group exercise','Personal interview'][Number(stage.slug)-1]}</small></Link>)}</div></LoadState><details className="search-about"><summary>About WAPA preparation</summary><p>Practise pilot aptitude skills, explore the Stage 2 exercises, rehearse a group task and prepare for the personal interview. The published WAPA selection process has two online stages followed by a group exercise and an interview in Budapest. Follow your invitation for current arrangements.</p><p>{INDEPENDENCE}</p><a href="https://careers.wizzair.com/go/Pilot-Academy/5382601/" target="_blank" rel="noopener noreferrer">Official Wizz Air Pilot Academy information</a></details><AdSlot/></div>;
 }
 
 export function StagePage() {
@@ -22,16 +29,25 @@ export function StagePage() {
   return <StageContent stage={stage}/>;
 }
 function StageContent({ stage }: { stage: string }) {
-  const data = useLoad(() => Promise.all([getStage(stage), getExercises(stage)]), [stage]);
-  return <div className="page menu-page"><Breadcrumb items={[{ label: `${en.stage} ${stage}` }]}/><h1>{en.stage} {stage}</h1><LoadState {...data}>{data.data && (data.data[0].status !== 'available' ? <p className="coming-label">{en.comingSoon}</p> : <div className="menu-grid exercise-buttons">{data.data[1].map((exercise, index) => exercise.status === 'available' && exerciseRegistry[exercise.slug] ? <Link className={`menu-button pastel-${index % 4 + 1}`} to={`/stages/${stage}/${exercise.slug}`} key={exercise.slug}>{exercise.title}</Link> : <button className="menu-button" disabled key={exercise.slug}><span>{exercise.title}</span><small>{en.comingSoon}</small></button>)}</div>)}</LoadState><AdSlot/></div>;
+  const data = useLoad(() => Promise.all([getStage(stage), getExercises(stage)]), [stage], usePrerenderData<[Stage, Exercise[]]>(`stage:${stage}`));
+  return <div className="page menu-page"><Breadcrumb items={[{label:'WAPA',to:'/wapa'},{ label: `${en.stage} ${stage}` }]}/><h1>WAPA · {en.stage} {stage}</h1><p className="search-intro">{stagePages[Number(stage)-1].description}</p><LoadState {...data}>{data.data && (data.data[0].status !== 'available' ? <p className="coming-label">{en.comingSoon}</p> : <div className="menu-grid exercise-buttons">{data.data[1].map((exercise, index) => exercise.status === 'available' && exerciseRegistry[exercise.slug] ? <Link className={`menu-button pastel-${index % 4 + 1}`} to={`/wapa/stages/${stage}/${exercise.slug}`} key={exercise.slug}>{exercise.title}</Link> : <button className="menu-button" disabled key={exercise.slug}><span>{exercise.title}</span><small>{en.comingSoon}</small></button>)}</div>)}</LoadState><AdSlot/></div>;
+}
+
+export function ExerciseLanding() {
+  const { stage = '', exercise = '' } = useParams();
+  const path = `/wapa/stages/${stage}/${exercise}`;
+  const page = getSearchPage(path);
+  const modes = useLoad(() => getModes(stage, exercise), [stage, exercise], usePrerenderData<ExerciseMode[]>(`modes:${stage}:${exercise}`));
+  if (!page || !exerciseRegistry[exercise]) return <NotFound/>;
+  return <div className="page menu-page"><Breadcrumb items={[{label:`Stage ${stage}`,to:`/wapa/stages/${stage}`}]}/><h1>{page.label}</h1><p className="search-intro">{page.description}</p><LoadState {...modes}><div className="menu-grid mode-buttons">{modes.data?.filter(mode=>mode.status==='available').map((mode,index)=><Link className={`menu-button pastel-${index % 4 + 1} ${mode.slug === 'full-practice' ? 'full-mode' : ''}`} key={mode.slug} to={`${path}/${mode.slug}/intro`}><span>{exercise==='hand-eye' && isPracticeId(mode.slug) ? modeCopy[mode.slug].title : 'Practice'}</span>{exercise==='hand-eye' && <small>{mode.slug==='full-practice'?en.fullMinutes:en.minutes}</small>}</Link>)}</div></LoadState><AdSlot/></div>;
 }
 
 export function ModesPage() {
   const { stage = '1', exercise = 'hand-eye' } = useParams();
   const modes = useLoad(() => getModes(stage, exercise), [stage, exercise]);
-  return <div className="page menu-page"><Breadcrumb items={[{ label: `${en.stage} ${stage}`, to: `/stages/${stage}` }, { label: en.exerciseTitle }]}/><h1>{en.exerciseTitle}</h1><LoadState {...modes}><div className="menu-grid mode-buttons">{modes.data?.map((mode, index) => {
+  return <div className="page menu-page"><Breadcrumb items={[{ label: `${en.stage} ${stage}`, to: `/wapa/stages/${stage}` }, { label: en.exerciseTitle }]}/><h1>{en.exerciseTitle}</h1><LoadState {...modes}><div className="menu-grid mode-buttons">{modes.data?.map((mode, index) => {
     if (!isPracticeId(mode.slug)) return null;
-    return <Link className={`menu-button pastel-${index % 4 + 1} ${mode.slug === 'full-practice' ? 'full-mode' : ''}`} to={`/stages/${stage}/${exercise}/${mode.slug}/intro`} key={mode.slug}><span>{modeCopy[mode.slug].title}</span><small>{mode.slug === 'full-practice' ? en.fullMinutes : en.minutes}</small></Link>;
+    return <Link className={`menu-button pastel-${index % 4 + 1} ${mode.slug === 'full-practice' ? 'full-mode' : ''}`} to={`/wapa/stages/${stage}/${exercise}/${mode.slug}/intro`} key={mode.slug}><span>{modeCopy[mode.slug].title}</span><small>{mode.slug === 'full-practice' ? en.fullMinutes : en.minutes}</small></Link>;
   })}</div></LoadState><AdSlot/></div>;
 }
 
@@ -52,7 +68,7 @@ function IntroContent({ stage, exercise, practice }: { stage: string; exercise: 
     if (!modes.some(mode => mode.slug === practice && mode.status === 'available')) throw new Error(en.notFoundText);
     return config;
   }, [stage, exercise, practice]);
-  return <div className="page intro-page"><Breadcrumb items={[{ label: en.exerciseTitle, to: `/stages/${stage}/${exercise}` }]}/><LoadState {...resource}>{resource.data && <Briefing key={`${practice}-${resource.data.version}`} practice={practice} config={resource.data} base={`/stages/${stage}/${exercise}`}/>}</LoadState><AdSlot/></div>;
+  return <div className="page intro-page"><Breadcrumb items={[{ label: en.exerciseTitle, to: `/wapa/stages/${stage}/${exercise}` }]}/><LoadState {...resource}>{resource.data && <Briefing key={`${practice}-${resource.data.version}`} practice={practice} config={resource.data} base={`/wapa/stages/${stage}/${exercise}`}/>}</LoadState><AdSlot/></div>;
 }
 
 function Briefing({ practice, config, base }: { practice: PracticeId; config: HandEyeConfig; base: string }) {

@@ -20,11 +20,11 @@ describe('assessment browser lifecycle',()=>{
   });
   afterEach(async()=>{await act(async()=>root.unmount());container.remove();vi.useRealTimers();vi.unstubAllGlobals();});
   async function render(id:AssessmentId){const router=createMemoryRouter([
-    {path:'/stages/:stage/:exercise/:mode/intro',element:<AssessmentIntro/>},
-    {path:'/stages/:stage/:exercise/:mode/play',element:<AssessmentPlay/>},
-    {path:'/stages/:stage/:exercise/:mode/results',element:<AssessmentResults/>},
-    {path:'/stages/1',element:<p>Stage menu</p>},
-  ],{initialEntries:[`/stages/1/${id}/standard/intro`]});await act(async()=>root.render(<AssessmentProvider><RouterProvider router={router}/></AssessmentProvider>));return router;}
+    {path:'/wapa/stages/:stage/:exercise/:mode/intro',element:<AssessmentIntro/>},
+    {path:'/wapa/stages/:stage/:exercise/:mode/play',element:<AssessmentPlay/>},
+    {path:'/wapa/stages/:stage/:exercise/:mode/results',element:<AssessmentResults/>},
+    {path:'/wapa/stages/1',element:<p>Stage menu</p>},
+  ],{initialEntries:[`/wapa/stages/1/${id}/standard/intro`]});await act(async()=>root.render(<AssessmentProvider><RouterProvider router={router}/></AssessmentProvider>));return router;}
   async function click(label:string){const button=[...container.querySelectorAll('button')].find(b=>b.textContent===label);expect(button,`Missing ${label}`).toBeTruthy();await act(async()=>button!.click());}
   it('runs all twenty vocabulary questions through to an in-memory result',async()=>{
     const router=await render('english-vocabulary');await click('Start');

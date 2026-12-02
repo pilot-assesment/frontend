@@ -20,7 +20,7 @@ export function PlayPage() {
 function PlayLoader({ stage, exercise, practice }: { stage: string; exercise: string; practice: PracticeId }) {
   const { session } = usePracticeSession();
   const resource = useLoad(() => session?.practice === practice && stage === '1' && exercise === 'hand-eye' ? Promise.resolve(session.config) : getConfig(stage, exercise), [stage, exercise, practice]);
-  return <div className="page gameplay-page"><LoadState {...resource}>{resource.data && <PlayLoaded config={resource.data} practice={practice} base={`/stages/${stage}/${exercise}`}/>}</LoadState></div>;
+  return <div className="page gameplay-page"><LoadState {...resource}>{resource.data && <PlayLoaded config={resource.data} practice={practice} base={`/wapa/stages/${stage}/${exercise}`}/>}</LoadState></div>;
 }
 function PlayLoaded({ config, practice, base }: { config: HandEyeConfig; practice: PracticeId; base: string }) {
   const { session, begin } = usePracticeSession();

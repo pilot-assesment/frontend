@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { AdSlot, Breadcrumb } from '../../ui/components';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { AdSlot, Breadcrumb, NotFound } from '../../ui/components';
 import { plan, stageFour, stageThree } from './content';
 import type { GuideCard, GuideSection } from './content';
 import { clueCards, debrief, drills, flightRows } from './drills';
@@ -8,6 +8,7 @@ import { questionCount, questionGroups } from './questions';
 import { REVIEWED, sources } from './sources';
 import type { SourceId, SourceKind } from './sources';
 import './preparation.css';
+import { guideTopics } from '../../seo/content';
 
 function SourceLinks({ ids }: { ids?: SourceId[] }) {
   if (!ids?.length) return null;
@@ -59,15 +60,20 @@ function Resources() {
 }
 
 export function PreparationGuide({ stage }: { stage: '3' | '4' }) {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
+  const { section: routeSection } = useParams();
   const sections = stage === '3' ? stageThree : stageFour;
-  const tabs = [...sections.map(({ id, title }) => ({ id, title })), ...(stage === '3' ? [{ id: 'practice', title: '4 group exercises' }] : [{ id: 'questions', title: `${questionCount} interview questions` }, { id: 'mock', title: 'Mock interview' }]), { id: 'plan', title: '7-day plan' }, { id: 'sources', title: 'Sources & prep sites' }];
+  const tabs = guideTopics[stage];
   const requested = params.get('section');
-  const selected = tabs.some(tab => tab.id === requested) ? requested! : 'expect';
+  const legacy = tabs.find(tab=>tab.id===requested);
+  if (!routeSection && legacy && legacy.slug) return <Navigate replace to={`/wapa/stages/${stage}/${legacy.slug}`}/>;
+  const topic = tabs.find(tab=>tab.slug===(routeSection ?? ''));
+  if (!topic) return <NotFound/>;
+  const selected = topic.id;
   const section = selected === 'plan' ? plan : sections.find(item => item.id === selected);
-  return <div className="page preparation-page"><Breadcrumb items={[{ label: `Stage ${stage}` }]}/><h1>Stage {stage} · {stage === '3' ? 'Group exercise' : 'Personal interview'}</h1><p className="prep-intro">WAPA preparation · {REVIEWED}</p>
-    <nav className="prep-nav" aria-label={`Stage ${stage} preparation topics`}>{tabs.map((tab, index) => <button className={`menu-button pastel-${index % 4 + 1}`} aria-pressed={selected === tab.id} aria-controls="prep-content" key={tab.id} onClick={() => setParams(previous => { const next = new URLSearchParams(previous); next.set('section', tab.id); return next; })}>{tab.title}</button>)}</nav>
+  return <div className="page preparation-page"><Breadcrumb items={[{label:"WAPA",to:"/wapa"},...(routeSection?[{label:`Stage ${stage}`,to:`/wapa/stages/${stage}`}]:[])]}/><h1>WAPA Stage {stage} · {stage === '3' ? 'Group exercise' : 'Personal interview'}</h1><p className="prep-intro">WAPA preparation · {REVIEWED}</p>
+    <nav className="prep-nav" aria-label={`Stage ${stage} preparation topics`}>{tabs.map((tab, index) => <Link className={`menu-button pastel-${index % 4 + 1}`} aria-current={selected === tab.id ? 'page' : undefined} key={tab.id} to={`/wapa/stages/${stage}${tab.slug ? '/'+tab.slug : ''}`}>{tab.label}</Link>)}</nav>
     <section id="prep-content" className="prep-content" key={`${stage}-${selected}`}>{section && <Section section={section}/>} {selected === 'practice' && <GroupPractice/>}{selected === 'questions' && <QuestionBank/>}{selected === 'mock' && <MockInterview/>}{selected === 'sources' && <Resources/>}</section>
-    <Link className="button button-quiet prep-next" to={`/stages/${stage === '3' ? '4' : '3'}`}>Stage {stage === '3' ? '4 · Personal interview' : '3 · Group exercise'}</Link><AdSlot/>
+    <Link className="button button-quiet prep-next" to={`/wapa/stages/${stage === '3' ? '4' : '3'}`}>Stage {stage === '3' ? '4 · Personal interview' : '3 · Group exercise'}</Link><AdSlot/>
   </div>;
 }

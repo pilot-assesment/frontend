@@ -3,6 +3,7 @@ import type { DependencyList, ReactNode } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { en } from '../i18n/en';
 import { isDemo } from '../services/catalogue';
+import { Seo } from '../seo/Seo';
 
 export function Icon({ name = 'arrow', size = 24 }: { name?: string; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -15,6 +16,7 @@ export function Layout() {
   const playing = location.pathname.endsWith('/play');
   useEffect(() => { window.scrollTo({ top: 0 }); }, [location.pathname]);
   return <div className={`app-shell ${playing ? 'play-shell' : ''}`}>
+    <Seo/>
     <a className="skip-link" href="#main">{en.skipToContent}</a>
     {location.pathname !== '/' && <header className="site-header"><Link to="/" className="wordmark" aria-label={`${en.brand} ${en.home}`}>{en.brand}</Link></header>}
     {isDemo && <div className="demo-banner" title={en.demoDetail}>{en.demo}</div>}
@@ -32,8 +34,8 @@ export function Breadcrumb({ items }: { items: { label: string; to?: string }[] 
   return <nav className="breadcrumb" aria-label={en.breadcrumb}><Link className="button back-button" to={destination}><Icon name="back" size={17}/>{en.back}</Link></nav>;
 }
 
-export function useLoad<T>(loader: () => Promise<T>, dependencies: DependencyList) {
-  const [value, setValue] = useState<{ data: T | null; error: string | null; loading: boolean }>({ data: null, error: null, loading: true });
+export function useLoad<T>(loader: () => Promise<T>, dependencies: DependencyList, initialData: T | null = null) {
+  const [value, setValue] = useState<{ data: T | null; error: string | null; loading: boolean }>({ data: initialData, error: null, loading: initialData === null });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;

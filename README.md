@@ -1,6 +1,10 @@
-# Flightline — pilot aptitude practice
+# Free Pilot Test — pilot aptitude practice
 
 An independent, free browser-based practice platform. No account, leaderboard, score persistence, analytics or third-party advertising scripts. It is not affiliated with any airline and does not predict selection outcomes.
+
+## Search and packages
+
+The home page lists preparation packages. WAPA is at `/wapa`, with all four stages beneath it. Public pages are prerendered for search engines, with per-page metadata, sitemap and permanent redirects from the former URLs. See [SEO and package maintenance](docs/SEO.md).
 
 ## Production
 

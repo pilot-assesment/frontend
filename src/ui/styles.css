@@ -10,3 +10,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 .color-dot.yellow{background:#e5c443}
+
+.search-intro{max-width:680px;margin:0 auto 28px;text-align:center;font-size:1rem;line-height:1.6}.package-buttons{grid-template-columns:1fr;max-width:360px;margin:auto}.search-about{margin:32px auto 0;font-size:1rem;line-height:1.6}.search-about summary{cursor:pointer}.search-about p{margin:16px 0}.search-about a{text-decoration:underline}.prep-nav a[aria-current="page"]{outline:2px solid currentColor;outline-offset:3px}

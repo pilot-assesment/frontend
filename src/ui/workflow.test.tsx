@@ -43,10 +43,10 @@ describe('full-practice route workflow', () => {
   afterEach(async () => { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); });
   async function render() {
     const router = createMemoryRouter([
-      { path: '/stages/:stage/:exercise/:mode/play', element: <PlayPage/> },
-      { path: '/stages/:stage/:exercise/:mode/results', element: <p>Results reached</p> },
-      { path: '/stages/1/hand-eye', element: <p>Exercise menu</p> },
-    ], { initialEntries: ['/stages/1/hand-eye/full-practice/play'] });
+      { path: '/wapa/stages/:stage/:exercise/:mode/play', element: <PlayPage/> },
+      { path: '/wapa/stages/:stage/:exercise/:mode/results', element: <p>Results reached</p> },
+      { path: '/wapa/stages/1/hand-eye', element: <p>Exercise menu</p> },
+    ], { initialEntries: ['/wapa/stages/1/hand-eye/full-practice/play'] });
     await act(async () => { root.render(<SessionProvider><RouterProvider router={router}/><SessionReadout/></SessionProvider>); });
     return router;
   }
@@ -68,7 +68,7 @@ describe('full-practice route workflow', () => {
         await click(en.startNext);
       }
     }
-    expect(router.state.location.pathname).toBe('/stages/1/hand-eye/full-practice/results');
+    expect(router.state.location.pathname).toBe('/wapa/stages/1/hand-eye/full-practice/results');
     expect(container.querySelector('[data-testid="results"]')?.textContent).toBe('normal,concentration,reversed|630');
     expect(engine.destroyed).toBe(3);
   });
@@ -93,7 +93,7 @@ describe('full-practice route workflow', () => {
     await click(en.stay);
     expect(container.querySelector('[role="alertdialog"]')).toBeNull();
     await click(en.exit); await click(en.leave);
-    expect(router.state.location.pathname).toBe('/stages/1/hand-eye');
+    expect(router.state.location.pathname).toBe('/wapa/stages/1/hand-eye');
     expect(container.querySelector('[data-testid="results"]')?.textContent).toBe('|0');
   });
 });

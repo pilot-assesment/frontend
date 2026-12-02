@@ -22,7 +22,7 @@ describe('preparation guide navigation and evidence', () => {
   });
   afterEach(async () => { await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals(); });
   async function render(path: string) {
-    const router = createMemoryRouter([{ path: '/stages/:stage', element: <Route/> }], { initialEntries: [path] });
+    const router = createMemoryRouter([{ path: '/wapa/stages/:stage/:section?', element: <Route/> }], { initialEntries: [path] });
     await act(async () => root.render(<RouterProvider router={router}/>));
     return router;
   }
@@ -32,7 +32,7 @@ describe('preparation guide navigation and evidence', () => {
     await act(async () => (button as HTMLElement).click());
   }
   it('opens a shareable question-bank link and filters without losing the complete bank', async () => {
-    await render('/stages/4?section=questions');
+    await render('/wapa/stages/4?section=questions');
     expect(container.querySelectorAll('.prep-question-group details')).toHaveLength(48);
     await click('Mental maths (6)');
     expect(container.querySelectorAll('.prep-question-group details')).toHaveLength(6);
@@ -41,23 +41,23 @@ describe('preparation guide navigation and evidence', () => {
     expect(container.querySelectorAll('.prep-question-group details')).toHaveLength(48);
   });
   it('keeps navigation in browser history and falls back safely from unknown sections', async () => {
-    const router = await render('/stages/3?section=unknown');
+    const router = await render('/wapa/stages/3?section=unknown');
     expect(container.querySelector('#prep-content h2')?.textContent).toBe('What to expect');
     await click('4 group exercises');
-    expect(router.state.location.search).toBe('?section=practice');
+    expect(router.state.location.pathname).toBe('/wapa/stages/3/group-exercises');
     expect(container.querySelectorAll('.prep-stack>.prep-card')).toHaveLength(4);
     expect(container.querySelector('.prep-answer')?.hasAttribute('open')).toBe(false);
     await act(async () => { await router.navigate(-1); });
     expect(container.querySelector('#prep-content h2')?.textContent).toBe('What to expect');
   });
   it('changes stage without retaining an irrelevant section', async () => {
-    const router = await render('/stages/3?section=practice');
+    const router = await render('/wapa/stages/3?section=practice');
     await click('Stage 4 · Personal interview');
-    expect(router.state.location.pathname).toBe('/stages/4');
+    expect(router.state.location.pathname).toBe('/wapa/stages/4');
     expect(container.querySelector('#prep-content h2')?.textContent).toBe('What to expect');
   });
   it('provides source links and distinguishes reported topics from our questions', async () => {
-    await render('/stages/4?section=questions');
+    await render('/wapa/stages/4?section=questions');
     expect(container.textContent).toContain('Reported topic · our wording');
     expect(container.textContent).toContain('Our practice question');
     const cards = [...container.querySelectorAll('.prep-question-group details')];
@@ -66,7 +66,7 @@ describe('preparation guide navigation and evidence', () => {
     }
   });
   it('renders the source catalogue with limitations and valid external links', async () => {
-    await render('/stages/4?section=sources');
+    await render('/wapa/stages/4?section=sources');
     expect(container.querySelectorAll('.prep-source')).toHaveLength(Object.keys(sources).length);
     for (const source of Object.values(sources)) expect(new URL(source.url).protocol).toBe('https:');
     expect(container.textContent).toContain('Private groups, paid question banks and inaccessible material are not covered');

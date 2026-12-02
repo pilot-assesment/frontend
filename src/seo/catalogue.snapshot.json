@@ -1,0 +1,412 @@
+{
+  "stages": [
+    {
+      "slug": "1",
+      "title": "Stage 1",
+      "description": "Build your foundations: coordination, focus and control.",
+      "displayOrder": 1,
+      "status": "available"
+    },
+    {
+      "slug": "2",
+      "title": "Stage 2",
+      "description": "Flight multitasking, cognitive tasks and questionnaires.",
+      "displayOrder": 2,
+      "status": "available"
+    },
+    {
+      "slug": "3",
+      "title": "Stage 3",
+      "description": "Group exercise preparation, candidate experiences and practice tasks.",
+      "displayOrder": 3,
+      "status": "available"
+    },
+    {
+      "slug": "4",
+      "title": "Stage 4",
+      "description": "Personal interview preparation, questions and a practice plan.",
+      "displayOrder": 4,
+      "status": "available"
+    }
+  ],
+  "stage:1": [
+    {
+      "slug": "1",
+      "title": "Stage 1",
+      "description": "Build your foundations: coordination, focus and control.",
+      "displayOrder": 1,
+      "status": "available"
+    },
+    [
+      {
+        "slug": "mental-arithmetic",
+        "title": "Mental Arithmetics",
+        "description": "Calculate spoken expressions.",
+        "exerciseType": "assessment",
+        "displayOrder": 1,
+        "status": "available"
+      },
+      {
+        "slug": "concentration",
+        "title": "Concentration",
+        "description": "Apply four rules to pairs of digits.",
+        "exerciseType": "assessment",
+        "displayOrder": 2,
+        "status": "available"
+      },
+      {
+        "slug": "analytical-thinking",
+        "title": "Analytical Thinking",
+        "description": "Match symbol and letter patterns.",
+        "exerciseType": "assessment",
+        "displayOrder": 3,
+        "status": "available"
+      },
+      {
+        "slug": "spatial-orientation-ii",
+        "title": "Spatial Orientation II",
+        "description": "Read rotated clocks.",
+        "exerciseType": "assessment",
+        "displayOrder": 4,
+        "status": "available"
+      },
+      {
+        "slug": "spatial-orientation-iii",
+        "title": "Spatial Orientation III",
+        "description": "Follow spoken cube rotations.",
+        "exerciseType": "assessment",
+        "displayOrder": 5,
+        "status": "available"
+      },
+      {
+        "slug": "visual-perception",
+        "title": "Visual Perception",
+        "description": "Remember and read selected instruments.",
+        "exerciseType": "assessment",
+        "displayOrder": 6,
+        "status": "available"
+      },
+      {
+        "slug": "acoustic-memory",
+        "title": "Acoustic Memory",
+        "description": "Recall spoken digit sequences.",
+        "exerciseType": "assessment",
+        "displayOrder": 7,
+        "status": "available"
+      },
+      {
+        "slug": "hand-eye",
+        "title": "Hand-Eye Coordination",
+        "description": "Balance a ball, follow the target and keep your focus.",
+        "exerciseType": "hand-eye",
+        "displayOrder": 8,
+        "status": "available"
+      },
+      {
+        "slug": "english-vocabulary",
+        "title": "English Vocabulary",
+        "description": "Choose the meaning that fits.",
+        "exerciseType": "assessment",
+        "displayOrder": 9,
+        "status": "available"
+      },
+      {
+        "slug": "english-grammar",
+        "title": "English Grammar",
+        "description": "Complete English sentences.",
+        "exerciseType": "assessment",
+        "displayOrder": 10,
+        "status": "available"
+      },
+      {
+        "slug": "english-comprehension",
+        "title": "English Comprehension",
+        "description": "Read a passage, then answer its question.",
+        "exerciseType": "assessment",
+        "displayOrder": 11,
+        "status": "available"
+      },
+      {
+        "slug": "mathematics-logics",
+        "title": "Mathematics and Logics",
+        "description": "Solve numerical and logical problems.",
+        "exerciseType": "assessment",
+        "displayOrder": 12,
+        "status": "available"
+      },
+      {
+        "slug": "physics",
+        "title": "Physics",
+        "description": "Solve physics problems and interpret diagrams.",
+        "exerciseType": "assessment",
+        "displayOrder": 13,
+        "status": "available"
+      }
+    ]
+  ],
+  "modes:1:mental-arithmetic": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:concentration": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:analytical-thinking": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:spatial-orientation-ii": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:spatial-orientation-iii": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:visual-perception": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:acoustic-memory": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:hand-eye": [
+    {
+      "slug": "normal",
+      "title": "Normal",
+      "description": "Find your balance with standard controls.",
+      "modeType": "normal",
+      "displayOrder": 1,
+      "status": "available"
+    },
+    {
+      "slug": "concentration",
+      "title": "Multitasking",
+      "description": "Balance the ball while responding to colour signals.",
+      "modeType": "concentration",
+      "displayOrder": 2,
+      "status": "available"
+    },
+    {
+      "slug": "reversed",
+      "title": "Adaptability",
+      "description": "P and W swap directions.",
+      "modeType": "reversed",
+      "displayOrder": 3,
+      "status": "available"
+    },
+    {
+      "slug": "mixed",
+      "title": "Mixed (extra)",
+      "description": "Combine reversed controls with colour recognition.",
+      "modeType": "mixed",
+      "displayOrder": 4,
+      "status": "available"
+    },
+    {
+      "slug": "full-practice",
+      "title": "Full Practice",
+      "description": "Normal, Multitasking and Adaptability with a break between each.",
+      "modeType": "full-practice",
+      "displayOrder": 5,
+      "status": "available"
+    }
+  ],
+  "modes:1:english-vocabulary": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:english-grammar": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:english-comprehension": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:mathematics-logics": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:1:physics": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference task format with original practice questions.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "stage:2": [
+    {
+      "slug": "2",
+      "title": "Stage 2",
+      "description": "Flight multitasking, cognitive tasks and questionnaires.",
+      "displayOrder": 2,
+      "status": "available"
+    },
+    [
+      {
+        "slug": "personality",
+        "title": "Personality Questionnaire",
+        "description": "Eight sections of preference and self-report items.",
+        "exerciseType": "stage-two",
+        "displayOrder": 1,
+        "status": "available"
+      },
+      {
+        "slug": "flight-multitasking",
+        "title": "Flight Multitasking",
+        "description": "Two flights with concurrent tasks and memory debriefs.",
+        "exerciseType": "stage-two",
+        "displayOrder": 2,
+        "status": "available"
+      },
+      {
+        "slug": "cognitive-foundation",
+        "title": "Cognitive Foundation",
+        "description": "Six sections of reasoning, perception and memory.",
+        "exerciseType": "stage-two",
+        "displayOrder": 3,
+        "status": "available"
+      },
+      {
+        "slug": "motivation",
+        "title": "Motivation Questionnaire",
+        "description": "Thirty-six six-point preference items.",
+        "exerciseType": "stage-two",
+        "displayOrder": 4,
+        "status": "available"
+      }
+    ]
+  ],
+  "modes:2:personality": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference format with original practice content.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:2:flight-multitasking": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference format with original practice content.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:2:cognitive-foundation": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference format with original practice content.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "modes:2:motivation": [
+    {
+      "slug": "standard",
+      "title": "Practice",
+      "description": "Reference format with original practice content.",
+      "modeType": "standard",
+      "displayOrder": 1,
+      "status": "available"
+    }
+  ],
+  "stage:3": [
+    {
+      "slug": "3",
+      "title": "Stage 3",
+      "description": "Group exercise preparation, candidate experiences and practice tasks.",
+      "displayOrder": 3,
+      "status": "available"
+    },
+    []
+  ],
+  "stage:4": [
+    {
+      "slug": "4",
+      "title": "Stage 4",
+      "description": "Personal interview preparation, questions and a practice plan.",
+      "displayOrder": 4,
+      "status": "available"
+    },
+    []
+  ]
+}
