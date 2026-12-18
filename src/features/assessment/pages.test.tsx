@@ -26,6 +26,50 @@ describe('assessment browser lifecycle',()=>{
     {path:'/wapa/stages/1',element:<p>Stage menu</p>},
   ],{initialEntries:[`/wapa/stages/1/${id}/standard/intro`]});await act(async()=>root.render(<AssessmentProvider><RouterProvider router={router}/></AssessmentProvider>));return router;}
   async function click(label:string){const button=[...container.querySelectorAll('button')].find(b=>b.textContent===label);expect(button,`Missing ${label}`).toBeTruthy();await act(async()=>button!.click());}
+  it('previews and runs Memory at the selected speed, cancels stale samples and shows partial credit', async()=>{
+    await render('acoustic-memory');
+    const slider=container.querySelector<HTMLInputElement>('input[type=range]')!;
+    const setValue=async(input:HTMLInputElement,value:string)=>act(async()=>{
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(input,value);
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    const end=async(u:SpeechSynthesisUtterance)=>act(async()=>u.onend?.call(u,{} as SpeechSynthesisEvent));
+    expect(slider.valueAsNumber).toBe(1);
+    await setValue(slider,'0.6');
+    await click('Test sound');
+    expect(utterances[0].rate).toBe(0.6);
+    await end(utterances[0]);
+    await click('Default 1×');
+    expect(slider.valueAsNumber).toBe(1);
+    await act(async()=>vi.advanceTimersByTime(550));
+    expect(utterances).toHaveLength(1);
+    await setValue(slider,'1.2');
+    await click('Test sound');
+    expect(utterances[1].rate).toBe(1.2);
+    await click('Start');
+    await act(async()=>vi.advanceTimersByTime(2000));
+    for(let i=0;i<7;i++){
+      const u=utterances[2+i];
+      expect(u.rate).toBe(1.2);
+      expect(container.querySelector('input')).toBeNull();
+      await end(u);
+      if(i<6){
+        await act(async()=>vi.advanceTimersByTime(249));
+        expect(utterances).toHaveLength(3+i);
+        await act(async()=>vi.advanceTimersByTime(1));
+      }
+    }
+    const answer=utterances.slice(2).map(u=>u.text).join('');
+    await setValue(container.querySelector('input')!,answer.slice(0,2)+'?'+answer.slice(3));
+    await click('Finish session'); await click('Finish');
+    expect(container.textContent).toContain('6 / 155');
+    expect(container.textContent).toContain('0 / 20 correct');
+    expect(container.textContent).toContain('1.20×');
+    expect(container.querySelectorAll('.memory-review:first-of-type .hit')).toHaveLength(6);
+    expect(container.querySelector('.memory-review .miss')?.textContent).toBe('?'+answer[2]);
+    await act(async()=>vi.advanceTimersByTime(0)); // Flush the input selection event.
+    expect(vi.getTimerCount()).toBe(0);
+  });
   it('runs all twenty vocabulary questions through to an in-memory result',async()=>{
     const router=await render('english-vocabulary');await click('Start');
     for(let i=0;i<20;i++){await act(async()=>(container.querySelector('input[type=radio]') as HTMLInputElement).click());await click(i===19?'Finish':'Next');}

@@ -175,3 +175,14 @@ A meglévő megjelenés és a javított rúd–labda ütközés megtartandó. A 
 - A hivatalos összesített pontozás, súlyozás és megfelelési határ nincs rekonstruálva. A felület saját gyakorlóeredményt mutat.
 
 A további teljes képkockák tisztázták a hangos modulok és a műszerek közös időkeretét, a visszalépési lehetőségeket és a minták többes kiválasztását. A negatív összefűzést a felhasználó tisztázta. A műszerek skálája 1–8, óramutató szerint; a válaszfázist Next vagy a közös 15 perces keret zárja le.
+
+## 2026-12-19 – A két felvétel célzott újraellenőrzése
+
+A Stage 1 felvétel kiválasztott képkockáin a korábbinál sűrűbb mintavétellel ellenőriztem az alábbi feladatokat. A témalista a látott vizsgasorra vonatkozik. A számok, szövegek és megoldások saját gyakorlópéldák. Egyetlen véletlenszerű kör a teljes készlet egy részét tartalmazza.
+
+- 01:22:45–01:25:15, Acoustic Memory. Egy hétjegyű mintában (01:23:10-től) a hangkezdetek kb. 0,76–1,04 másodpercenként követték egymást, a belső csendek 0,43–0,46 másodpercesek voltak. A böngésző hangjának hossza eltérhet. A csúszka, a pozíciónkénti 1 pont, a kihagyott helyre írható kérdőjel és a 155 pontos maximum saját gyakorlófunkció.
+- 01:45:55–01:54:15, angol. A korábbi definíciók mellett mondatba illő szavak, igekötős igék, szókapcsolatok, hasonló szavak megkülönböztetése, két hiányzó szó, igeidők, feltételes módok, vonatkozó és beágyazott mondatok, szokások, igenévi és főnévi igenévi szerkezetek.
+- 01:54:15–02:03:00, szövegértés. Öt olvasmány után tények, mennyiségek és igaz állítások felismerése. Az új történetekben dátumok, adatok és kivételek is számítanak.
+- 02:11:50–02:31:30, matek 1–11. Egyenlőtlenség, kifejezések összevetése, behelyettesítés és műveleti sorrend, lineáris egyenlet, számjegyek sorrendtartó törlése, logikai azonosság, négyzetes kifejezés átrendezése, jelterjedés átváltással, négyzetszámok, helyettesítéssel megoldható negyedfokú egyenlet, négyzetgyök értelmezési tartománya. A 11. képernyőn intervallumok láthatók, a bevezető az utolsó két kérdést részfeladatosként említi. A gyakorló mindkettőt három külön részre bontja.
+- 02:31:55–03:01:05, fizika 1–15. Gravitációs gyorsulás kerekítése, erő és gyorsulás, sebesség és súly SI-egysége, vektorok és komponensek, emelő, g nagysága, energiaátalakítás, átlagsebesség, hőátadás, súlyerő, lendületmegmaradás, sebességváltozás és erő, súrlódásos lejtő. A 60°-os lejtőn a függőleges magasság és a lejtő hossza különbözik.
+- Stage 2, 01:10:00 és 01:33:50–01:35:50. A Cognitive Foundation emlékezeti blokkban válaszlehetőségek közül kell választani. A számjegyenkénti pontozás és a beszédtempó beállítása a Stage 1 szabad beviteles Acoustic Memory feladatára vonatkozik.

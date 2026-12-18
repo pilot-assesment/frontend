@@ -1,9 +1,8 @@
 import type { Answer, AssessmentConfig, Dial, Direction, Face, Mark, Question } from './types';
 import { vocabulary, grammar, comprehension } from './language';
 import { mathematics, physics } from './knowledge';
-export type Random = () => number;
-export const integer = (r: Random, min: number, max: number) => min + Math.floor(r() * (max - min + 1));
-export function shuffle<T>(values: readonly T[], r: Random): T[] { const a = [...values]; for (let i = a.length - 1; i > 0; i--) { const j = integer(r, 0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+import { integer, shuffle, type Random } from './random';
+export { integer, shuffle, type Random } from './random';
 export function seeded(seed: number): Random { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 export const RULES = [
   'Digit 1: last digit of a + b. Digit 2: absolute difference of a and b.',
@@ -31,9 +30,18 @@ function question(config: AssessmentConfig, n: number, r: Random): Question {
       return { id, prompt: `Rule ${rule}\n${RULES[rule - 1]}\n\na = ${x}     b = ${y}`, fields: field(expected), explanation: `${RULES[rule - 1]} Answer: ${expected}.` };
     }
     case 'mental-arithmetic': {
-      const c = integer(r, 2, 9), kind = n % 4;
-      const text = kind === 0 ? `${a} plus ${b} times ${c}` : kind === 1 ? `${a * b} divided by ${b} plus ${c}` : kind === 2 ? `${a} times ${b} minus ${c}` : `${a + b} minus ${b} plus ${c}`;
-      const result = kind === 0 ? a + b * c : kind === 1 ? a + c : kind === 2 ? a * b - c : a + c;
+      const c = integer(r, 2, 9), d = integer(r, 2, 8);
+      const expressions: [string, number][] = [
+        [`${a} plus ${b} times ${c}`, a + b*c],
+        [`${a*b} divided by ${b} plus ${c}`, a + c],
+        [`${a} times ${b} minus ${c}`, a*b - c],
+        [`${a+b} minus ${b} plus ${c}`, a + c],
+        [`${10+a} plus ${b} times ${c} minus ${d}`, 10 + a + b*c - d],
+        [`${a*c} divided by ${c} plus ${b} times ${d}`, a + b*d],
+        [`${a} times ${c} plus ${10+b} minus ${d}`, a*c + 10 + b - d],
+        [`${20+a} minus ${b*d} divided by ${d} plus ${c}`, 20 + a - b + c],
+      ];
+      const [text, result] = expressions[n % expressions.length];
       return { id, prompt: 'Enter the result.', speech: [text], fields: field(String(result)), explanation: `${text} = ${result}. Multiplication and division come before addition and subtraction.` };
     }
     case 'analytical-thinking': {
@@ -82,7 +90,19 @@ export function generate(config: AssessmentConfig, r: Random = Math.random): Que
     return shuffle(Array.from({length:400},(_,i)=>({a:i%10,b:Math.floor(i/10)%10,rule:Math.floor(i/100)+1})),r).slice(0,config.questionCount).map(({a,b,rule},i)=>({id:`concentration-${i}`,prompt:`Rule ${rule}\n${RULES[rule-1]}\n\na = ${a}     b = ${b}`,fields:field(concentrationAnswer(a,b,rule)),explanation:`${RULES[rule-1]} Answer: ${concentrationAnswer(a,b,rule)}.`}));
   }
   const bank = config.contentId === 'english-vocabulary' ? vocabulary : config.contentId === 'english-grammar' ? grammar : config.contentId === 'english-comprehension' ? comprehension : null;
-  if (bank) return shuffle(bank, r).slice(0, config.questionCount).map(q => structuredClone(q));
+  if (bank) {
+    // The first complete paper is the original bank. Mix both levels in every run.
+    const count = config.questionCount, familiar = Math.round(count / 3);
+    const selected = [
+      ...shuffle(bank.slice(0, count), r).slice(0, familiar),
+      ...shuffle(bank.slice(count), r).slice(0, count - familiar),
+    ];
+    return shuffle(selected, r).map(q => {
+      const answer = q.options![q.correct![0]];
+      const options = shuffle(q.options!, r);
+      return { ...q, options, correct: [options.indexOf(answer)] };
+    });
+  }
   if (config.contentId === 'mathematics-logics') return mathematics(r);
   if (config.contentId === 'physics') return physics(r);
   return Array.from({ length: config.questionCount }, (_, n) => question(config, n, r));
@@ -97,7 +117,12 @@ function matches(actual: string, expected: string, format: string): boolean {
 }
 export function mark(q: Question, a: Answer): Mark {
   const answered = a.fields.some(s => s.trim()) || a.choices.length > 0;
-  if (q.dials) { const actual = (a.fields[0] ?? '').replace(/[\s-]/g, ''), expected = q.fields![0].expected; const earned = [...expected].filter((v,i)=>actual[i] === v).length; return { earned, possible: 6, answered, correct: earned === 6 }; }
+  if (q.fields?.[0]?.format === 'sequence') {
+    const actual = (a.fields[0] ?? '').replace(/[\s-]/g, '');
+    const expected = q.fields[0].expected;
+    const earned = [...expected].filter((digit, i) => actual[i] === digit).length;
+    return { earned, possible: expected.length, answered: /\d/.test(actual), correct: actual === expected };
+  }
   const possible = q.fields?.length ?? 1;
   const earned = q.fields ? q.fields.filter((f,i)=>matches(a.fields[i] ?? '',f.expected,f.format)).length : JSON.stringify([...a.choices].sort((x,y)=>x-y)) === JSON.stringify([...(q.correct ?? [])].sort((x,y)=>x-y)) ? 1 : 0;
   return { earned, possible, answered, correct: earned === possible };

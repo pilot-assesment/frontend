@@ -1,3 +1,4 @@
+import { normaliseSpeed } from './memory';
 import { definitions } from './config';
 import { emptyAnswer, generate, mark } from './generators';
 import type { Answer, AssessmentConfig, Phase, Question } from './types';
@@ -16,7 +17,9 @@ export class AssessmentRun {
   revision = 0;
   private replaceOnResume = false;
   readonly cubeVisualAid: boolean;
-  constructor(readonly config: AssessmentConfig, readonly random: () => number = Math.random, options: { cubeVisualAid?: boolean } = {}) {
+  readonly memorySpeed: number;
+  constructor(readonly config: AssessmentConfig, readonly random: () => number = Math.random, options: { cubeVisualAid?: boolean; memorySpeed?: number } = {}) {
+    this.memorySpeed = normaliseSpeed(options.memorySpeed);
     this.cubeVisualAid = config.contentId === 'spatial-orientation-iii' && options.cubeVisualAid === true;
     this.questions = generate(config, random);
     this.answers = this.questions.map(emptyAnswer);

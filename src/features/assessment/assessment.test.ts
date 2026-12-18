@@ -4,7 +4,7 @@ import { concentrationAnswer, dialValue, FACES, generate, mark, pattern, rotate,
 import { AssessmentRun } from './session';
 import { IDS } from './types';
 import type { Direction } from './types';
-import { mathematics, physics } from './knowledge';
+import { originalMathematics as mathematics, originalPhysics as physics } from './knowledge';
 
 describe('reference task contracts',()=>{
   it.each(IDS)('%s generates the reference number of usable questions',id=>{

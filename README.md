@@ -57,21 +57,23 @@ All results live in React context memory only. Reloading or closing the page dis
 
 | Exercise | Questions per run | Content | Time |
 |---|---:|---|---|
-| Mental Arithmetics | 20 | Generated expressions | 20 minutes total; 20 seconds after speech per answer |
+| Mental Arithmetics | 20 | Eight expression templates, two or three operations | 20 minutes total; 20 seconds after speech per answer |
 | Concentration | 150 | Sample without repetition from 400 digit/rule combinations | 9 minutes |
 | Analytical Thinking | 25 | Generated patterns, five options, select all matches | 10 minutes |
 | Spatial Orientation II | 50 | Generated rotated clocks | 10 minutes |
 | Spatial Orientation III | 20 | Generated spoken cube turns | 10 minutes |
 | Visual Perception | 30 | Six generated instruments each; 180 scoring positions | 15 minutes; condition 4 seconds, instruments 5 seconds |
-| Acoustic Memory | 20 | Ten 7-digit, five 8-digit and five 9-digit sequences | 30 minutes |
-| English Vocabulary | 20 | 20 authored questions, shuffled | 4 minutes |
-| English Grammar | 20 | 20 authored questions, shuffled | 4 minutes |
-| English Comprehension | 5 | Five authored passages/questions, shuffled | 90 seconds reading + 30 seconds answering each |
-| Mathematics and Logics | 11 | 11 templates with randomized numbers; final two have three parts each | 35 minutes |
-| Physics | 15 | 15 templates with randomized numbers | 40 minutes |
+| Acoustic Memory | 20 | Ten 7-digit, five 8-digit and five 9-digit sequences, 155 positions | 30 minutes |
+| English Vocabulary | 20 | 60 authored questions, shuffled | 4 minutes |
+| English Grammar | 20 | 60 authored questions, shuffled | 4 minutes |
+| English Comprehension | 5 | 15 authored passages with questions | 90 seconds reading + 30 seconds answering each |
+| Mathematics and Logics | 11 | 33 templates with mixed numeric and conceptual questions; final two have three parts each | 35 minutes |
+| Physics | 15 | 45 templates with mixed numeric and conceptual questions | 40 minutes |
 | Hand-Eye / Multitasking / Adaptability | 7 levels each | Existing balance engine; three modes | 30 seconds per level, 3:30 per mode |
 
-The 12 new exercises contain **386 questions per complete set of runs**, in addition to the three coordination modes. This is a per-run count, not a claim of 386 distinct authored templates. English currently has a fixed 45-item bank; procedural exercises generate new combinations. Mathematics has 15 separately scored parts across its 11 questions.
+The 12 new exercises contain **386 questions per complete set of runs**, in addition to the three coordination modes. This is a per-run count, not a claim of 386 distinct authored templates. English draws 45 items from 135, with shuffled answers. Vocabulary and grammar each mix seven original and thirteen newer questions. Reading mixes two original and three newer passages. Maths and physics select one variant per slot, retaining three and five original questions respectively. Mathematics has 15 separately scored parts across its 11 questions.
+
+Acoustic Memory awards one point for each digit in its original position. A question mark reserves an unknown position. Results separately count perfect sequences. The intro slider controls both preview and practice from 0.60× to 1.40× in 0.05 steps. Default 1× uses a speech rate of 1 and a 300 ms gap (previously 0.9 and 350 ms). The actual voice duration depends on the device.
 
 English browser speech reads arithmetic, cube turns and digit sequences. Test sound before starting. Browser voice availability and speech speed vary; machine speech was approved by the user. The spoken content is hidden during answers. Focus loss pauses active time and requires Continue. Interrupted audio/visual attempts are replaced at the same difficulty and excluded from scoring. Results include answers and explanations; no official pass threshold is inferred.
 
@@ -81,11 +83,11 @@ Spatial Orientation III now offers **Visual help (easy)** on its intro screen, o
 
 The animation starts after each direction finishes speaking and lasts 360 ms within the existing 450 ms inter-command gap. Pausing hides the cube, cancels speech/animation and replaces the question on Continue. Reduced-motion preferences show completed orientations without animation.
 
-### Difficulty review, 2026-11-27
+### Historical difficulty review, 2026-11-27
 
 These are engineering/content estimates, not normed difficulty ratings or a measured comparison with the reference exam. Timing, memory load and question complexity contribute separately.
 
-| Exercise | Current difficulty and limitation |
+| Exercise | Difficulty and limitation before the December expansion |
 |---|---|
 | Mental Arithmetics | Easy arithmetic, with listening/order-of-operations load: four templates, two operations, mostly single-digit operands and 20 seconds to answer. Two templates simplify to the sum of two single digits. |
 | Acoustic Memory | Substantial recall load: 7 → 8 → 9 digits, no replay, leading zeros preserved. The shared 30-minute limit is generous; recall length drives difficulty. |
